@@ -25,10 +25,17 @@ let activeType = "all";
 
 const norm = (s) => (s || "").toLowerCase();
 
+// data.js 顶层 const 声明的变量不在 window 上，必须用裸名称 + typeof 守卫访问
+function allResources() {
+  return typeof RESOURCES === "undefined" ? [] : RESOURCES;
+}
+function allQuickLinks() {
+  return typeof QUICK_LINKS === "undefined" ? [] : QUICK_LINKS;
+}
+
 function currentResults() {
   const words = norm(searchEl.value.trim()).split(/\s+/).filter(Boolean);
-  const all = window.RESOURCES || [];
-  return all.filter((r) => {
+  return allResources().filter((r) => {
     if (activeType !== "all" && r.type !== activeType) return false;
     if (!words.length) return true;
     const hay = norm([r.name, r.desc, (r.tags || []).join(" "), (TYPE_META[r.type] || {}).label, r.type].join(" "));
@@ -37,7 +44,7 @@ function currentResults() {
 }
 
 function renderChips() {
-  const all = window.RESOURCES || [];
+  const all = allResources();
   chipsEl.textContent = "";
   TYPES.forEach((t) => {
     const b = document.createElement("button");
@@ -104,7 +111,7 @@ function renderGrid(list) {
 
 function renderQuick() {
   quickEl.textContent = "";
-  (window.QUICK_LINKS || []).forEach((q) => {
+  allQuickLinks().forEach((q) => {
     const a = document.createElement("a");
     a.className = "quick";
     a.href = q.link || "#";
@@ -128,7 +135,7 @@ function renderQuick() {
 }
 
 function render() {
-  const all = window.RESOURCES || [];
+  const all = allResources();
   const list = currentResults();
   statTotal.textContent = all.length;
   statTypes.textContent = new Set(all.map((r) => r.type)).size;
