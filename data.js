@@ -30,6 +30,16 @@ const RESOURCES = [
     "size": "159 B"
   },
   {
+    "name": "test",
+    "type": "archive",
+    "desc": "资源文件，点击下载。",
+    "tags": [
+      "zip"
+    ],
+    "file": "files/archives/test.zip",
+    "size": "164 B"
+  },
+  {
     "name": "【示例】Python 入门脚本",
     "type": "code",
     "desc": "一个简单的 Python 示例文件，演示代码类资源。",
