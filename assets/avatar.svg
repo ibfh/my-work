@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Jsir">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2e"/>
+      <stop offset="1" stop-color="#1c2c4a"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33486e"/>
+      <stop offset="1" stop-color="#182640"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="97" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#2f4468" stroke-width="3"/>
+  <path d="M100 34 C60 34 42 70 44 112 C45 142 60 160 100 160 C140 160 155 142 156 112 C158 70 140 34 100 34 Z" fill="url(#hood)"/>
+  <path d="M100 58 C78 58 66 82 66 104 C66 126 80 142 100 142 C120 142 134 126 134 104 C134 82 122 58 100 58 Z" fill="#0a1220"/>
+  <ellipse cx="85" cy="103" rx="8" ry="5" fill="#53c1ff"/>
+  <ellipse cx="115" cy="103" rx="8" ry="5" fill="#53c1ff"/>
+  <path d="M76 101 Q85 95 94 101" stroke="#3b5a8a" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M106 101 Q115 95 124 101" stroke="#3b5a8a" stroke-width="2" fill="none" opacity=".7"/>
+</svg>

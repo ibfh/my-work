@@ -1,0 +1,103 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #142238 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, #101b2e 0%, transparent 55%),
+    #0a0f1a;
+  color: #dbe4f3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(83,193,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83,193,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.gate { position: relative; text-align: center; width: 100%; max-width: 420px; z-index: 1; }
+
+.gate-card {
+  background: rgba(15, 23, 38, .82);
+  border: 1px solid #22314d;
+  border-radius: 18px;
+  padding: 40px 34px 30px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  backdrop-filter: blur(6px);
+}
+
+.avatar {
+  width: 108px; height: 108px;
+  border-radius: 50%;
+  border: 2px solid #2f4468;
+  box-shadow: 0 0 0 6px rgba(83,193,255,.08);
+}
+
+h1 { margin-top: 16px; font-size: 30px; letter-spacing: 10px; color: #f2f6ff; }
+
+.subtitle { margin-top: 8px; font-size: 13.5px; color: #8fa3c2; }
+
+form { margin-top: 26px; text-align: left; }
+
+.input-wrap { position: relative; }
+
+#password {
+  width: 100%;
+  padding: 13px 46px 13px 16px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: #eaf1fb;
+  background: #0c1526;
+  border: 1px solid #2a3b5c;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#password:focus { border-color: #53c1ff; box-shadow: 0 0 0 3px rgba(83,193,255,.15); }
+
+#toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; cursor: pointer; font-size: 16px; opacity: .7;
+}
+
+.unlock {
+  width: 100%; margin-top: 14px;
+  padding: 12px; font-size: 15px; letter-spacing: 8px; font-weight: 600;
+  color: #071018; background: linear-gradient(135deg, #53c1ff, #3b82f6);
+  border: 0; border-radius: 10px; cursor: pointer;
+  transition: transform .15s, box-shadow .2s;
+}
+
+.unlock:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(59,130,246,.35); }
+
+.error { margin-top: 12px; font-size: 13px; color: #ff8080; text-align: center; }
+
+.hint { margin-top: 22px; font-size: 12px; color: #64789a; }
+
+footer { margin-top: 28px; font-size: 12px; color: #4d617f; letter-spacing: 1px; }
+
+.shake { animation: shake .4s; }
+@keyframes shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+body.unlocked .gate-card {
+  transition: opacity .3s, transform .3s;
+  opacity: 0;
+  transform: translateY(-8px);
+}

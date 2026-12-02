@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jsir · 控制面板</title>
+<link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/avatar.svg" alt="" class="brand-avatar">
+      <div>
+        <h1>Jsir 控制面板</h1>
+        <p>资源汇总 · 常用功能</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="logout" class="ghost-btn">退出</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><span id="stat-total">0</span><label>资源总数</label></div>
+      <div class="stat"><span id="stat-types">0</span><label>资源类型</label></div>
+      <div class="stat"><span id="stat-shown">0</span><label>当前显示</label></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search" type="search" placeholder="搜索资源：名称、类型、标签、简介…">
+      </div>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <section class="panel">
+      <h2>资源库</h2>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>没有匹配的资源，换个关键词试试。</p>
+    </section>
+
+    <section class="panel">
+      <h2>常用功能</h2>
+      <div id="quick" class="quick-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">保持专注 · 保持热爱 — Jsir Panel</footer>
+
+  <script src="data.js"></script>
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>
